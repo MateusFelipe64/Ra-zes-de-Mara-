@@ -1,0 +1,309 @@
+/* ==========================================================================
+   GLOBAL.CSS — Estrutura Base e Variáveis (Melhorado e Otimizado)
+   ========================================================================== */
+
+/* ======== Fontes ======== */
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Roboto:wght@300;400;500&display=swap');
+
+/* ======== Variáveis ======== */
+:root {
+  --cor-primaria: #6b4226; 
+  --cor-secundaria: #cfa675;
+  --cor-branca: #ffffff;
+
+  --fundo: #fffaf3;
+  --texto: #2e2e2e;
+
+  --sombra-nav: 0 4px 12px rgba(0, 0, 0, 0.15);
+  --sombra-sutil: 0 4px 10px rgba(0, 0, 0, 0.05);
+}
+
+/* ======== Reset ======== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 60%;
+}
+
+/* ======== Corpo ======== */
+body {
+  font-family: 'Roboto', sans-serif;
+  color: var(--texto);
+  background-color: var(--fundo);
+  font-size: 1.5rem;
+  line-height: 1.7;
+  overflow-x: hidden;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+  transition: color 0.3s ease;
+  font-family: 'Playfair Display', serif;
+}
+
+a:focus, button:focus {
+  outline: 3px solid var(--cor-secundaria);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Playfair Display', serif;
+  color: var(--cor-primaria);
+  margin-bottom: 1rem;
+}
+
+ul {
+  list-style: none;
+}
+
+/* ==========================================================================
+   NAVBAR — Zoom corrigido + Logo + Animação
+   ========================================================================== */
+
+.navbar {
+  transform: scale(0.83333);
+  transform-origin: top left;
+  width: calc(100% / 0.83333);
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 2000;
+
+  background-color: var(--cor-primaria);
+  color: var(--cor-branca);
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  padding: 1.5rem 3rem;
+  box-shadow: var(--sombra-nav);
+
+  animation: fadeDown 0.7s ease-out;
+}
+
+/* === LOGO DA NAVBAR === */
+.logo {
+  display: flex;
+  align-items: center;
+  width: 290px;px;;
+  justify-content: space-between;
+  margin: 10px;
+}
+
+.navbar img {
+  height: 80px;
+  width: auto;
+  animation: logoFloat 4s ease-in-out infinite;
+}
+
+.navbar h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: 2.9rem;
+  font-weight: ;
+  color: var(--cor-branca);
+  transition: 0.3s ease;
+  text-align: left;
+}
+
+.logo-text:hover {
+  color: var(--cor-secundaria);
+  opacity: 0.9;
+}
+
+/* === Navegação === */
+nav ul {
+  display: flex;
+  gap: 2.4rem;
+}
+
+nav ul li a {
+  font-size: 1.9rem;
+  padding: 1rem 0;
+  position: relative;
+  display: inline-block;
+  color: var(--cor-branca);
+  transition: color 0.3s ease;
+}
+
+/* Sub-linha elegante */
+nav ul li a::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: 0;
+  height: 2px;
+  background-color: var(--cor-secundaria);
+  transition: width 0.3s ease, left 0.3s ease;
+}
+
+nav ul li a:hover::after,
+nav ul li a:focus::after,
+nav ul li a.active::after {
+  width: 100%;
+  left: 0;
+}
+
+nav ul li a:hover,
+nav ul li a:focus,
+nav ul li a.active {
+  color: var(--cor-secundaria);
+}
+
+/* ==========================================================================
+   ANIMAÇÕES (Navbar completa com vibe premium)
+   ========================================================================== */
+
+@keyframes fadeDown {
+  from {
+    opacity: 0; 
+    transform: translateY(-80px);
+  }
+  to {
+    opacity: 1; 
+    transform: translateY(0);
+  }
+}
+
+/* Animação sutil da logo (fica mais viva) */
+@keyframes logoFloat {
+  0% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+  100% { transform: translateY(0); }
+}
+
+/* Fade geral */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ==========================================================================
+   RESPONSIVIDADE
+   ========================================================================== */
+
+@media (max-width: 900px) {
+  .navbar {
+    transform: scale(1);
+    width: 100%;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 1.5rem 2rem;
+  }
+
+  .navbar img {
+    height: 55px;
+  }
+
+  nav {
+    width: 100%;
+    margin-top: 1.5rem;
+  }
+
+  nav ul {
+    flex-direction: column;
+    gap: 1rem;
+    width: 100%;
+    text-align: left;
+  }
+
+  nav ul li a {
+    padding: 1rem 0;
+    width: 100%;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+  }
+
+  nav ul li a::after {
+    display: none;
+  }
+}
+/* ===================== SEÇÃO DE CONTATO ===================== */
+.contato-section {
+  background: #f7f3ec;
+  padding: 60px 30px;
+  text-align: center;
+  margin-top: 60px;
+}
+
+.contato-section h2 {
+  font-size: 2.4rem;
+  color: #6b4226;
+  margin-bottom: 10px;
+}
+
+.contato-desc {
+  max-width: 650px;
+  margin: 0 auto 35px auto;
+  font-size: 1.2rem;
+  color: #4d3b34;
+}
+
+.contato-container {
+  display: flex;
+  justify-content: center;
+  gap: 40px;
+  flex-wrap: wrap;
+}
+
+.contato-item {
+  background: #ffffff;
+  padding: 18px 25px;
+  border-radius: 14px;
+  width: 260px;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  box-shadow: 0 4px 14px rgba(0,0,0,0.15);
+  transition: transform 0.2s ease, box-shadow 0.3s ease;
+}
+
+.contato-item:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 6px 18px rgba(0,0,0,0.2);
+}
+
+.contato-icon {
+  font-size: 2.2rem;
+}
+
+.contato-item h3 {
+  font-size: 1.3rem;
+  margin: 0;
+  color: #6b4226;
+}
+
+.contato-item p {
+  margin: 3px 0 0;
+  font-size: 1rem;
+  color: #333;
+}
+
+/* Responsivo */
+@media (max-width: 600px) {
+  .contato-container {
+    flex-direction: column;
+    gap: 25px;
+  }
+
+  .contato-item {
+    width: 100%;
+    max-width: 320px;
+    margin: 0 auto;
+  }
+}
+
+footer {
+margin-top: 50px;

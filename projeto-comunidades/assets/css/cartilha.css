@@ -1,0 +1,248 @@
+/* ==================== Base ==================== */
+body {
+  font-family: "Inter", sans-serif;
+  line-height: 1.75;
+  font-size: 1.6rem;
+  background: var(--beige);
+  color: var(--black);
+  margin: 0;
+  padding-top: 80px;
+  box-sizing: border-box;
+}
+
+/* aplica inherit para tudo */
+*,
+*::before,
+*::after {
+  box-sizing: inherit;
+}
+
+/* ==================== Títulos ==================== */
+h2, h3, h4 {
+  font-family: "Playfair Display", serif;
+  font-weight: 600;
+  line-height: 1.2;
+  margin: 0 0 15px;
+  color: #4a2e18;
+  letter-spacing: 0.5px;
+}
+
+h2 {
+  font-size: 3rem;
+  text-align: center;
+  color: #5a361f;
+  margin-bottom: 20px;
+}
+
+h2::after {
+  content: "";
+  width: 70px;
+  height: 3px;
+  background: var(--orange);
+  margin: 10px auto 0;
+  display: block;
+  border-radius: 3px;
+}
+
+h3 { font-size: 2.1rem; }
+h4 { font-size: 1.7rem; color: #6b4226; }
+
+/* ==================== Texto ==================== */
+p,
+ul li {
+  font-size: 1.6rem;
+  margin-bottom: 10px;
+  color: #1d1d1d;
+}
+
+ul {
+  padding-left: 24px;
+  margin: 0 0 12px;
+}
+
+/* ==================== Containers ==================== */
+.intro,
+.cartilha {
+  max-width: 1000px;
+  margin: 0 auto 30px;
+  padding: 28px 24px;
+  background: #fff;
+  border: 2px solid #000;
+  border-radius: 14px;
+  box-shadow: 0 8px 18px rgba(0,0,0,0.08);
+  opacity: 0;
+  transform: translateY(25px);
+  animation: fadeUp .65s ease forwards;
+  text-align: center;
+}
+
+/* ==================== Blocos ==================== */
+.cartilha .bloco {
+  background: #fff;
+  border-radius: 14px;
+  padding: 20px 22px;
+  margin-bottom: 22px;
+  border: 2px solid #000;
+  box-shadow: 0 6px 14px rgba(0,0,0,0.06);
+  transition: .25s ease;
+  opacity: 0;
+  transform: translateY(25px);
+  animation: fadeUp .7s ease forwards;
+}
+
+.cartilha .bloco:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 10px 26px rgba(0,0,0,0.08);
+}
+
+.cartilha .bloco:nth-child(1){ animation-delay:.06s }
+.cartilha .bloco:nth-child(2){ animation-delay:.12s }
+.cartilha .bloco:nth-child(3){ animation-delay:.18s }
+.cartilha .bloco:nth-child(4){ animation-delay:.24s }
+.cartilha .bloco:nth-child(5){ animation-delay:.30s }
+
+/* ==================== Animação ==================== */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(35px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ========================================================================== */
+/* VARIÁVEIS - Paleta Quilombola                                              */
+/* ========================================================================== */
+:root {
+  --green: #138d56;
+  --beige: #d0cfab;
+  --brown: #744933;
+  --black: #0b0808;
+  --white: #fcfcfb;
+  --orange: #ed651b;
+
+  /* extras */
+  --btn-color: #6b4226;
+  --btn-hover: #d4a373;
+  --bg-color: #fff;
+}
+
+/* ========================================================================== */
+/* NAVBAR — elegante, menor e mais moderna                                   */
+/* ========================================================================== */
+
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  background-color: var(--green);
+  color: var(--white);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 72px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.25);
+  z-index: 1000;
+}
+
+.navbar-container {
+  max-width: 1200px;
+  width: 100%;
+  padding: 0 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* LOGO */
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.navbar img {
+  height: 54px;
+  width: 54px;
+  border-radius: 50%;
+  background: #fff;
+  padding: 6px;
+  box-shadow: 0 3px 8px rgba(0,0,0,0.25);
+}
+
+/* Título */
+.navbar h1 {
+  font-family: "Playfair Display", serif;
+  font-size: 2rem;
+  margin: 0;
+  color: var(--white);
+  letter-spacing: 0.6px;
+}
+
+/* LINKS */
+.navbar nav ul {
+  list-style: none;
+  display: flex;
+  gap: 1.8rem;
+  padding: 0;
+  margin: 0;
+}
+
+.navbar nav ul li a {
+  font-family: "Playfair Display", serif;
+  font-size: 1.35rem;
+  color: var(--white);
+  text-decoration: none;
+  transition: 0.3s ease;
+}
+
+.navbar nav ul li a:hover {
+  color: var(--orange);
+  transform: translateY(-2px);
+}
+
+/* ========================================================================== */
+/* RESPONSIVIDADE                                                             */
+/* ========================================================================== */
+@media (max-width: 900px) {
+  .navbar {
+    height: auto;
+    padding: 1rem 0;
+  }
+
+  .navbar-container {
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .navbar nav ul {
+    flex-direction: column;
+    gap: 0.8rem;
+    text-align: center;
+  }
+
+  .navbar img {
+    height: 62px;
+    width: 62px;
+  }
+}
+
+/* FOOTER */
+footer{
+  background:var(--green);
+  color:#fff;
+  text-align:center;
+  padding:25px 0;
+  font-size:1.68rem;
+}
+
+footer p{
+  color: white;
+  font-size: 1.68rem;
+}
+
+/* Responsivo Texto */
+@media(max-width: 900px){
+  h2 { font-size: 2.5rem; }
+  h3 { font-size: 1.9rem; }
+  h4 { font-size: 1.55rem; }
+  p, ul li { font-size: 1.45rem; }
+}

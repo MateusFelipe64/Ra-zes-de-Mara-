@@ -1,0 +1,142 @@
+/* ==========================================================
+   COMUNIDADES.CSS — TIPOGRAFIA ATUALIZADA
+   ========================================================== */
+
+/* ======== INTRODUÇÃO ======== */
+.intro-communities {
+  padding: 100px 20px 80px;
+  background: var(--fundo);
+  color: var(--texto);
+  text-align: center;
+  font-family: "Inter", sans-serif;
+  padding-top: 115px;
+}
+
+.intro-container {
+  max-width: 1000px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 100px;
+  flex-wrap: wrap;
+}
+
+.intro-texto {
+  flex: 2 1 550px;
+}
+
+.intro-texto h2 {
+  font-family: "Playfair Display", serif;
+  font-size: 4.8rem;
+  color: var(--cor-primaria);
+  margin-bottom: 25px;
+  border-bottom: 3px solid var(--cor-secundaria);
+  padding-bottom: 10px;
+}
+
+.intro-texto p {
+  font-family: "Inter", sans-serif;
+  font-size: 1.56rem;
+  line-height: 2.0;
+  color: #3a3a3a;
+}
+
+/* ======== LISTA DE CARDS ======== */
+.comunidades-lista {
+  padding: 15px 20px 80px;
+  background: var(--fundo);
+  font-family: "Inter", sans-serif;
+}
+
+/* Card base */
+.community-card {
+  display: flex;
+  align-items: center;
+  gap: 40px;
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.12);
+  margin: 50px auto;
+  max-width: 1000px;
+  padding: 20px;
+  transition: 0.35s ease;
+}
+
+/* Card invertido nos pares */
+.community-card:nth-child(even) {
+  flex-direction: row-reverse;
+}
+
+/* Imagens */
+.community-img {
+  flex: 1 1 400px;
+  height: 320px;
+  overflow: hidden;
+  border-radius: 12px;
+}
+
+.community-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: 0.6s ease;
+}
+
+/* Texto */
+.community-text {
+  flex: 2 1 600px;
+  font-family: "Inter", sans-serif;
+}
+
+.community-text h3 {
+  font-family: "Playfair Display", serif;
+  font-size: 2.64rem;
+  color: var(--cor-primaria);
+  margin-bottom: 15px;
+}
+
+.community-text p {
+  font-family: "Inter", sans-serif;
+  font-size: 1.38rem;
+  line-height: 1.7;
+  color: #3a3a3a;
+  margin-bottom: 25px;
+}
+
+/* Botão */
+.community-card .btn {
+  display: inline-block;
+  background-color: var(--cor-primaria);
+  color: #fff;
+  text-decoration: none;
+  font-family: "Inter", sans-serif;
+  font-size: 1.38rem;
+  padding: 10px 30px;
+  border-radius: 8px;
+  transition: 0.3s ease;
+}
+
+/* ======== RESPONSIVIDADE ======== */
+@media (max-width: 900px) {
+  .intro-container,
+  .community-card {
+    flex-direction: column;
+    text-align: center;
+    gap: 30px;
+  }
+
+  .community-card:nth-child(even) {
+    flex-direction: column;
+  }
+}
+
+/* FOOTER */
+footer {
+  background: var(--cor-primaria);
+  color: #fff;
+  text-align: center;
+  padding: 25px 0;
+  font-size: 1.68rem;
+  font-family: "Inter", sans-serif;
+}

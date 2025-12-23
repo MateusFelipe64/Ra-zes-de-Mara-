@@ -1,0 +1,335 @@
+/* ========================================================================== */
+/* INDEX.CSS — Página Inicial (Unificado Antigo + Quilombola Palette)          */
+/* ========================================================================== */
+
+/* Paleta de Cores */
+:root {
+  --green: #138d56;
+  --beige: #d0cfab; /* não será usado como fundo, mas mantido para outros elementos */
+  --brown: #744933;
+  --black: #0b0808;
+  --white: #fcfcfb;
+  --orange: #ed651b;
+  --btn-color: #6b4226; /* Cor antiga dos botões */
+  --btn-hover: #d4a373; /* Cor hover dos botões (inspirado no antigo) */
+  --bg-color: #fff; /* Cor antiga do background, você pode mudar se quiser */
+}
+
+/* Tipografia Global */
+body {
+  font-family: "Inter", sans-serif;
+  line-height: 1.7;
+  letter-spacing: 0.3px;
+  font-size: 1.8rem;
+  background: #fcfcfb; /* background do antigo */
+  color: var(--black);
+  padding-top: 20px;
+}
+
+h2, h3 {
+  font-family: "Playfair Display", serif;
+  font-weight: 600;
+  letter-spacing: 0.7px;
+}
+
+h2 { font-size: 3.84rem; }
+h3 { font-size: 2.64rem; }
+
+p {
+  font-size: 1.7rem;
+  line-height: 1.9;
+  color: var(--black);
+  font-family: "Domine", serif;
+}
+
+/* ========================================================================== */
+/* HERO — Carrossel                                                           */
+/* ========================================================================== */
+.hero {
+  position: relative;
+  width: 100%;
+  height: 85vh;
+  overflow: hidden;
+  isolation: isolate;
+  background: #fff; /* background antigo */
+}
+
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.2); /* overlay antigo */
+  z-index: 5;
+}
+
+.hero-carousel {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.carousel-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transform: scale(1.1);
+  transition: opacity 1.5s ease-in-out, transform 4s ease-out;
+}
+
+.carousel-img.active {
+  opacity: 1;
+  transform: scale(1);
+  z-index: 1;
+}
+
+.carousel-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background-color: rgba(255, 255, 255, 0.15); /* antigo */
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  font-size: 2.8rem;
+  color: #6b4226; /* cor dos botões do antigo */
+  cursor: pointer;
+  padding: 0 1rem;
+  border-radius: 50%;
+  z-index: 10;
+  backdrop-filter: blur(4px);
+  transition: 0.3s;
+}
+
+.carousel-btn:hover {
+  transform: translateY(-50%) scale(1.1);
+  background-color: rgba(255, 255, 255, 0.25);
+}
+
+.carousel-btn.prev { left: 35px; }
+.carousel-btn.next { right: 35px; }
+
+/* ========================================================================== */
+/* INTRODUÇÃO                                                                 */
+/* ========================================================================== */
+.intro-peninsula {
+  background: #fff; /* background antigo */
+  padding: 100px 20px 80px;
+  color: var(--black);
+  animation: fadeIn 1.2s ease;
+}
+
+.intro-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 110px;
+  max-width: 1200px;
+  margin: 0 auto;
+  flex-wrap: wrap;
+}
+
+.intro-texto {
+  flex: 2 1 550px;
+  text-align: center;
+}
+
+.intro-texto h2 {
+  color: var(--brown);
+  margin-bottom: 25px;
+  border-bottom: 4px solid var(--orange);
+  padding-bottom: 10px;
+  display: inline-block;
+}
+
+.intro-imagem {
+  flex: 1 1 540px;
+  text-align: center;
+  padding: 10px;
+  background: var(--white);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.1);
+  border-radius: 18px;
+  border: 3px solid var(--green);
+}
+
+.intro-imagem img {
+  width: 100%;
+  border-radius: 10px;
+  transition: 0.5s ease;
+}
+
+.intro-imagem img:hover {
+  transform: scale(1.03);
+}
+
+/* ========================================================================== */
+/* COMO CHEGAR                                                                */
+/* ========================================================================== */
+.como-chegar {
+  background: #744933; /* background antigo */
+  color: var(--white);
+  padding: 90px 20px;
+}
+
+.como-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 80px;
+  max-width: 1200px;
+  margin: 0 auto;
+  flex-wrap: wrap;
+}
+
+.como-texto {
+  flex: 1 1 500px;
+  text-align: center;
+}
+
+.como-texto h2 {
+  color: var(--white);
+  font-size: 3.6rem;
+  margin-bottom: 20px;
+  border-bottom: 3px solid var(--orange);
+  padding-bottom: 8px;
+}
+
+.como-texto p {
+  font-size: 1.5rem;
+  line-height: 2;
+  color: var(--white);
+  margin-bottom: 15px;
+}
+
+.icons {
+  margin-top: 25px;
+  font-size: 3rem;
+  display: flex;
+  justify-content: center;
+  gap: 25px;
+  color: var(--orange);
+}
+
+.como-imagem {
+  flex: 1 1 400px;
+  display: flex;
+  justify-content: center;
+}
+
+.como-imagem img {
+  width: 100%;
+  max-width: 520px;
+  border-radius: 16px;
+  box-shadow: 0 12px 22px rgba(0, 0, 0, 0.4);
+  border: 4px solid var(--green);
+}
+
+/* ========================================================================== */
+/* CARDS — Comunidades                                                        */
+/* ========================================================================== */
+.comunidades-section {
+  text-align: center;
+  padding: 100px 20px;
+  background: #fff; /* background antigo */
+}
+
+.comunidades-section h2 {
+  font-size: 3rem;
+  color: var(--brown);
+  margin-bottom: 60px;
+  border-bottom: 4px solid var(--orange);
+  padding-bottom: 8px;
+  display: inline-block;
+}
+
+.card-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 40px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.card {
+  background: var(--white);
+  border-radius: 16px;
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.12);
+  overflow: hidden;
+  transition: 0.35s ease;
+  cursor: pointer;
+  padding-bottom: 20px;
+  border: 2px solid var(--green);
+}
+
+.card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.18);
+  border-color: var(--btn-hover); /* hover inspirado no antigo */
+}
+
+.card img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  margin-bottom: 15px;
+}
+
+.card h3 {
+  font-size: 2.64rem;
+  color: var(--brown);
+  margin-bottom: 10px;
+}
+
+.card p {
+  font-size: 1.56rem;
+  color: var(--black);
+  padding: 0 20px 15px;
+}
+
+.card button {
+  background: var(--btn-color); /* cor do antigo */
+  color: var(--white);
+  border: none;
+  padding: 10px 30px;
+  border-radius: 8px;
+  transition: 0.3s;
+  font-size: 1.8rem;
+  cursor: pointer;
+}
+
+.card button:hover {
+  background: var(--btn-hover); /* hover antigo */
+  color: var(--btn-color);
+  transform: translateY(-2px);
+}
+
+/* ========================================================================== */
+/* FOOTER                                                                     */
+/* ========================================================================== */
+footer {
+  background: #6b4226; /* cor do antigo */
+  color: var(--white);
+  text-align: center;
+  padding: 25px 0;
+  font-size: 1.68rem;
+}
+
+footer p {
+  color: var(--white);
+}
+
+/* ========================================================================== */
+/* RESPONSIVIDADE                                                             */
+/* ========================================================================== */
+@media (max-width: 900px) {
+  .intro-container,
+  .como-container {
+    flex-direction: column;
+    text-align: center;
+    gap: 50px;
+  }
+
+  .intro-texto h2 {
+    font-size: 2.8rem;
+  }
+}
