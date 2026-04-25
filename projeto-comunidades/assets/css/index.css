@@ -21,9 +21,9 @@ body {
   line-height: 1.7;
   letter-spacing: 0.3px;
   font-size: 1.8rem;
-  background: #fcfcfb; /* background do antigo */
+  background: #fcfcfb;
   color: var(--black);
-  padding-top: 20px;
+  padding-top: 0;
 }
 
 h2, h3 {

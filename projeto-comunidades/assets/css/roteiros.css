@@ -56,7 +56,7 @@ p{
   font-size: 1.56rem; /* Alinhado ao novo estilo p */
   line-height: 2.0; /* Alinhado ao novo estilo p */
   color: #3a3a3a; /* Alinhado ao novo estilo p */
-  gap: 100px; ;
+  gap: 100px;
 }
 
 
@@ -214,15 +214,7 @@ p{
   transform: translateY(-2px);
 }
 
-/* ======== ANIMAÇÕES (Mantidas) ======== */
-.fadeUp {
-    animation: fadeUp 1.2s ease forwards;
-}
-
-@keyframes fadeUp {
-  from { opacity: 0; transform: translateY(40px); }
-  to { opacity: 1; transform: translateY(0); }
-}
+/* fadeUp agora gerenciado por IntersectionObserver via global.css */
 
 /* ======== RESPONSIVIDADE (Ajustada) ======== */
 @media (max-width: 900px) {

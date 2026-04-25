@@ -20,17 +20,21 @@
 <body>
 <!-- ======== Navbar ======== -->
   <header class="navbar">
-    <div class="logo"> <img class="logo-img" src="/projeto-comunidades/assets/img/logo-raizes.png" alt="">
-    <h1>Raízes de Maraú</h1></div>
+    <div class="logo">
+      <img class="logo-img" src="assets/img/logo-raizes.png" alt="Logo Raízes de Maraú">
+      <h1>Raízes de Maraú</h1>
+    </div>
+    <button class="hamburger" id="hamburger" aria-label="Abrir menu">
+      <span></span><span></span><span></span>
+    </button>
     <nav>
-  
       <ul>
-        <li><a href="index.html" class="active">Início</a></li>
+        <li><a href="index.html">Início</a></li>
         <li><a href="roteiros.html">Roteiros Turísticos</a></li>
-        <li><a href="comunidades.html">Nossas Comunidades</a></li>
+        <li><a href="comunidades.html" class="active">Nossas Comunidades</a></li>
         <li><a href="https://photos.app.goo.gl/x9F7AU8QUg6LP2t39" target="_blank" rel="noopener noreferrer">Galeria</a></li>
-        <li><a href="#contato-desc">Contato</a></li>
-         <li><a href="https://www.marau.ba.gov.br/" target="_blank" rel="noopener noreferrer">Saiba Mais</a></li>
+        <li><a href="#contato">Contato</a></li>
+        <li><a href="https://www.marau.ba.gov.br/" target="_blank" rel="noopener noreferrer">Saiba Mais</a></li>
       </ul>
     </nav>
   </header>
@@ -114,34 +118,31 @@
       </div>
     </div>
 
-  </section id ="contato">
+  </section>
 
-  <p class="contato-desc">
-    Entre em contato com nossa equipe para saber mais sobre roteiros, comunidades e visitas guiadas.
-  </p>
-
-  <div class="contato-container">
-
-    <!-- WhatsApp -->
-    <div class="contato-item">
-      <span class="contato-icon">📱</span>
-      <div>
-        <h3>WhatsApp</h3>
-        <p>(83) 99999-1234</p>
+  <!-- ======== Seção Contato ======== -->
+  <section id="contato" class="contato-section">
+    <h2>Contato</h2>
+    <p class="contato-desc">
+      Entre em contato com nossa equipe para saber mais sobre roteiros, comunidades e visitas guiadas.
+    </p>
+    <div class="contato-container">
+      <div class="contato-item">
+        <span class="contato-icon">📱</span>
+        <div>
+          <h3>WhatsApp</h3>
+          <p>(83) 99999-1234</p>
+        </div>
+      </div>
+      <div class="contato-item">
+        <span class="contato-icon">✉️</span>
+        <div>
+          <h3>Email</h3>
+          <p>contato@raizesdemarau.com</p>
+        </div>
       </div>
     </div>
-
-    <!-- Email -->
-    <div class="contato-item">
-      <span class="contato-icon">✉️</span>
-      <div>
-        <h3>Email</h3>
-        <p>contato@raizesdemarau.com</p>
-      </div>
-    </div>
-
-  </div>
-</section>
+  </section>
 
     <!-- ======== Footer ======== -->
     <footer>

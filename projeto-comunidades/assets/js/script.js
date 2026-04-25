@@ -1,7 +1,10 @@
 document.addEventListener("DOMContentLoaded", () => {
   iniciarHeroCarousel();
+  iniciarAnimacoesScroll();
+  iniciarHamburger();
 });
 
+// ======== Hero Carrossel ========
 function iniciarHeroCarousel() {
   const heroImgs = document.querySelectorAll(".hero-carousel .carousel-img");
   if (!heroImgs.length) return;
@@ -9,126 +12,134 @@ function iniciarHeroCarousel() {
   let cur = 0;
   heroImgs[cur].classList.add("active");
 
-  const intervalMs = 3500;
-  let intervalId = setInterval(next, intervalMs);
+  const hero = document.querySelector(".hero");
 
-  function next() {
-    const prev = cur;
-    cur = (cur + 1) % heroImgs.length;
+  // Dots indicadores
+  const dotsContainer = document.createElement("div");
+  dotsContainer.className = "carousel-dots";
+  heroImgs.forEach((_, i) => {
+    const dot = document.createElement("button");
+    dot.className = "carousel-dot" + (i === 0 ? " active" : "");
+    dot.setAttribute("aria-label", "Imagem " + (i + 1));
+    dot.addEventListener("click", () => irParaSlide(i));
+    dotsContainer.appendChild(dot);
+  });
+  hero.appendChild(dotsContainer);
 
-    heroImgs[prev].classList.remove("active", "zoom");
-    heroImgs[cur].classList.add("active", "zoom");
+  const dots = dotsContainer.querySelectorAll(".carousel-dot");
+
+  function atualizarDots() {
+    dots.forEach((d, i) => d.classList.toggle("active", i === cur));
   }
 
-  // Pausa quando o usuário passa o mouse
-  const hero = document.querySelector(".hero");
-  hero.addEventListener("mouseenter", () => clearInterval(intervalId));
-  hero.addEventListener("mouseleave", () => (intervalId = setInterval(next, intervalMs)));
+  function irParaSlide(index) {
+    heroImgs[cur].classList.remove("active");
+    cur = index;
+    heroImgs[cur].classList.add("active");
+    atualizarDots();
+    resetarInterval();
+  }
 
-  // Botões de navegação manual
+  let intervalId;
+
+  function next() {
+    heroImgs[cur].classList.remove("active");
+    cur = (cur + 1) % heroImgs.length;
+    heroImgs[cur].classList.add("active");
+    atualizarDots();
+  }
+
+  function resetarInterval() {
+    clearInterval(intervalId);
+    intervalId = setInterval(next, 3500);
+  }
+
+  resetarInterval();
+
+  if (hero) {
+    hero.addEventListener("mouseenter", () => clearInterval(intervalId));
+    hero.addEventListener("mouseleave", resetarInterval);
+  }
+
   const btnPrev = document.querySelector(".carousel-btn.prev");
   const btnNext = document.querySelector(".carousel-btn.next");
 
-  btnPrev.addEventListener("click", () => {
-    heroImgs[cur].classList.remove("active", "zoom");
-    cur = (cur - 1 + heroImgs.length) % heroImgs.length;
-    heroImgs[cur].classList.add("active", "zoom");
+  if (btnPrev) {
+    btnPrev.addEventListener("click", () => {
+      heroImgs[cur].classList.remove("active");
+      cur = (cur - 1 + heroImgs.length) % heroImgs.length;
+      heroImgs[cur].classList.add("active");
+      atualizarDots();
+      resetarInterval();
+    });
+  }
+
+  if (btnNext) {
+    btnNext.addEventListener("click", () => {
+      next();
+      resetarInterval();
+    });
+  }
+}
+
+// ======== Navegar para roteiro ========
+function abrirComunidade(id) {
+  const rotas = {
+    tremembe: "comunidades.html",
+    "ilha-do-tanque": "roteiros/ilha-do-tanque.html",
+    quilombolas: "roteiros/comunidades-quilombolas.html"
+  };
+  if (rotas[id]) window.location.href = rotas[id];
+}
+
+// ======== Animações de scroll (IntersectionObserver) ========
+function iniciarAnimacoesScroll() {
+  const elementos = document.querySelectorAll(".fadeUp, .fade-up");
+  if (!elementos.length || !("IntersectionObserver" in window)) {
+    elementos.forEach(el => el.classList.add("visivel"));
+    return;
+  }
+
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visivel");
+          observer.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0.12 }
+  );
+
+  elementos.forEach((el) => observer.observe(el));
+}
+
+// ======== Menu Hambúrguer ========
+function iniciarHamburger() {
+  const hamburger = document.getElementById("hamburger");
+  const navMenu = document.querySelector("nav ul");
+
+  if (!hamburger || !navMenu) return;
+
+  hamburger.addEventListener("click", (e) => {
+    e.stopPropagation();
+    navMenu.classList.toggle("aberto");
+    hamburger.classList.toggle("ativo");
   });
 
-  btnNext.addEventListener("click", () => {
-    next();
+  document.addEventListener("click", (e) => {
+    if (!hamburger.contains(e.target) && !navMenu.contains(e.target)) {
+      navMenu.classList.remove("aberto");
+      hamburger.classList.remove("ativo");
+    }
   });
 
-  // Efeito inicial
-  heroImgs[0].classList.add("zoom");
+  // Fechar menu ao clicar em um link
+  navMenu.querySelectorAll("a").forEach((link) => {
+    link.addEventListener("click", () => {
+      navMenu.classList.remove("aberto");
+      hamburger.classList.remove("ativo");
+    });
+  });
 }
-
-// ======== Dados dos roteiros ========
-const roteiros = {
-  "ilha-do-tanque": [
-    "assets/img/ilha-do-tanque/1.jpg",
-    "assets/img/ilha-do-tanque/2.jpg",
-    "assets/img/ilha-do-tanque/3.jpg"
-  ],
-  "barra-grande": [
-    "assets/img/barra-grande/1.jpg",
-    "assets/img/barra-grande/2.jpg",
-    "assets/img/barra-grande/3.jpg"
-  ],
-  "campinho": [
-    "assets/img/campinho/1.jpg",
-    "assets/img/campinho/2.jpg",
-    "assets/img/campinho/3.jpg"
-  ]
-};
-
-let indiceImagem = 0;
-let imagensAtuais = [];
-
-function abrirRoteiro(id) {
-  imagensAtuais = roteiros[id];
-  indiceImagem = 0;
-  document.getElementById("imagem-roteiro").src = imagensAtuais[indiceImagem];
-  document.getElementById("modal-titulo").textContent = document.querySelector(`.card[data-id="${id}"] h3`).textContent;
-  document.getElementById("modal-roteiro").style.display = "flex";
-}
-
-function trocarImagem(direcao) {
-  indiceImagem += direcao;
-  if(indiceImagem < 0) indiceImagem = imagensAtuais.length - 1;
-  if(indiceImagem >= imagensAtuais.length) indiceImagem = 0;
-  document.getElementById("imagem-roteiro").src = imagensAtuais[indiceImagem];
-}
-
-function fecharRoteiro() {
-  document.getElementById("modal-roteiro").style.display = "none";
-}
-
-document.getElementById("modal-roteiro").addEventListener("click", (e) => {
-  if(e.target === document.getElementById("modal-roteiro")) fecharRoteiro();
-});
-
-//caubi.js
-
-// Seleciona o botão do menu e o menu
-const menuToggle = document.getElementById('menu-toggle');
-const menu = document.getElementById('menu');
-
-// Adiciona um evento de clique ao botão
-menuToggle.addEventListener('click', () => {
-    menu.classList.toggle('active'); // Alterna a classe "active" no menu
-});
-
-// Fecha o menu ao clicar fora dele
-document.addEventListener('click', (event) => {
-    if (!menu.contains(event.target) && !menuToggle.contains(event.target)) {
-        menu.classList.remove('active'); // Fecha o menu
-    }
-});
-
-let indiceAtual = 0;
-
-function moverCarrossel(direcao) {
-    const carrosselContainer = document.querySelector('.carrossel-container');
-    const itens = document.querySelectorAll('.carrossel-item');
-    const totalItens = itens.length;
-
-    indiceAtual += direcao;
-
-    if (indiceAtual < 0) {
-        indiceAtual = totalItens - 1;
-    } else if (indiceAtual >= totalItens) {
-        indiceAtual = 0;
-    }
-
-    const offset = -indiceAtual * 100;
-    carrosselContainer.style.transform = `translateX(${offset}%)`;
-}
-
-function iniciarCarrosselAutomatico() {
-    setInterval(() => {
-        moverCarrossel(1); // Passa para a próxima imagem
-    }, 3000); // Intervalo de 3 segundos
-}
-
-window.onload = iniciarCarrosselAutomatico;
