@@ -390,3 +390,138 @@ nav ul li a.active {
 
 footer {
 margin-top: 50px;
+}
+
+/* ==========================================================================
+   DARK MODE
+   ========================================================================== */
+
+/* Botão de alternância */
+.dark-toggle {
+  background: none;
+  border: 2px solid rgba(255, 255, 255, 0.4);
+  border-radius: 20px;
+  color: var(--cor-branca);
+  cursor: pointer;
+  font-size: 1.5rem;
+  padding: 4px 12px;
+  line-height: 1;
+  transition: background 0.3s ease, border-color 0.3s ease;
+  margin-left: 1.2rem;
+  flex-shrink: 0;
+}
+
+.dark-toggle:hover {
+  background: rgba(255, 255, 255, 0.15);
+  border-color: var(--cor-secundaria);
+}
+
+/* Variáveis do tema escuro */
+[data-theme="dark"] {
+  --fundo: #1a1108;
+  --texto: #f0e6d6;
+}
+
+/* Corpo e fundo geral */
+[data-theme="dark"] body {
+  background-color: #1a1108;
+  color: #f0e6d6;
+}
+
+/* Títulos (exceto os que já têm cor fixa pela classe) */
+[data-theme="dark"] h1,
+[data-theme="dark"] h2,
+[data-theme="dark"] h3,
+[data-theme="dark"] h4,
+[data-theme="dark"] h5,
+[data-theme="dark"] h6 {
+  color: #cfa675;
+}
+
+/* Navbar mantém a cor original (não afetado) */
+[data-theme="dark"] .navbar h1,
+[data-theme="dark"] nav ul li a {
+  color: var(--cor-branca);
+}
+
+/* Parágrafos */
+[data-theme="dark"] p {
+  color: #c4aa8e;
+}
+
+/* Seções com fundo branco/claro */
+[data-theme="dark"] .intro-peninsula,
+[data-theme="dark"] .comunidades-section {
+  background: #1a1108;
+}
+
+[data-theme="dark"] .intro-imagem {
+  background: #261a0c;
+  border-color: #2e5e40;
+}
+
+/* Cards de roteiros/index */
+[data-theme="dark"] .card {
+  background: #261a0c;
+  border-color: #2e5e40;
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.5);
+}
+
+[data-theme="dark"] .card p,
+[data-theme="dark"] .card h3 {
+  color: #c4aa8e;
+}
+
+[data-theme="dark"] .card h3 {
+  color: #cfa675;
+}
+
+/* Community cards (comunidades e roteiros) */
+[data-theme="dark"] .community-card {
+  background: #261a0c;
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.5);
+}
+
+[data-theme="dark"] .community-text h3 {
+  color: #cfa675;
+}
+
+[data-theme="dark"] .community-text p,
+[data-theme="dark"] .intro-texto p {
+  color: #c4aa8e;
+}
+
+/* Seção de contato */
+[data-theme="dark"] .contato-section {
+  background: #1e1409;
+}
+
+[data-theme="dark"] .contato-section h2 {
+  color: #cfa675;
+}
+
+[data-theme="dark"] .contato-desc {
+  color: #c4aa8e;
+}
+
+[data-theme="dark"] .contato-item {
+  background: #2e1e10;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.5);
+}
+
+[data-theme="dark"] .contato-item h3 {
+  color: #cfa675;
+}
+
+[data-theme="dark"] .contato-item p {
+  color: #c4aa8e;
+}
+
+/* Responsivo mobile: dark-toggle visível ao lado do hambúrguer */
+@media (max-width: 900px) {
+  .dark-toggle {
+    font-size: 1.3rem;
+    padding: 3px 10px;
+    margin-left: 0.6rem;
+  }
+}

@@ -2,6 +2,7 @@ document.addEventListener("DOMContentLoaded", () => {
   iniciarHeroCarousel();
   iniciarAnimacoesScroll();
   iniciarHamburger();
+  iniciarDarkMode();
 });
 
 // ======== Hero Carrossel ========
@@ -113,6 +114,33 @@ function iniciarAnimacoesScroll() {
   );
 
   elementos.forEach((el) => observer.observe(el));
+}
+
+// ======== Dark Mode ========
+function iniciarDarkMode() {
+  const btn = document.getElementById("dark-toggle");
+  if (!btn) return;
+
+  const aplicarTema = (escuro) => {
+    if (escuro) {
+      document.documentElement.setAttribute("data-theme", "dark");
+      btn.textContent = "☀️";
+      btn.setAttribute("aria-label", "Ativar modo claro");
+    } else {
+      document.documentElement.removeAttribute("data-theme");
+      btn.textContent = "🌙";
+      btn.setAttribute("aria-label", "Ativar modo escuro");
+    }
+  };
+
+  const salvo = localStorage.getItem("tema");
+  aplicarTema(salvo === "dark");
+
+  btn.addEventListener("click", () => {
+    const escuroAgora = document.documentElement.getAttribute("data-theme") === "dark";
+    aplicarTema(!escuroAgora);
+    localStorage.setItem("tema", !escuroAgora ? "dark" : "light");
+  });
 }
 
 // ======== Menu Hambúrguer ========

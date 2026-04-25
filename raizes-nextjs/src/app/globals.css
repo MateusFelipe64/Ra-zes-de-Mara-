@@ -1,0 +1,55 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-primary: #6b4226;
+  --color-secondary: #cfa675;
+  --color-accent: #138d56;
+  --color-orange: #ed651b;
+  --color-warm: #fffaf3;
+  --color-dark-bg: #1a1108;
+  --color-dark-card: #261a0c;
+  --color-dark-section: #1e1409;
+  --color-dark-text: #f0e6d6;
+  --color-dark-muted: #c4aa8e;
+  --font-serif: var(--font-playfair), 'Playfair Display', serif;
+  --font-sans: var(--font-inter), 'Inter', sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-sans);
+}
+
+/* Fade-up animation */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(28px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fadeUp {
+  animation: fadeUp 0.65s ease forwards;
+}
+
+/* Float animation for logo */
+@keyframes logoFloat {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(-5px); }
+}
+
+.animate-float {
+  animation: logoFloat 4s ease-in-out infinite;
+}
+
+/* Carousel fade */
+@keyframes carouselFadeIn {
+  from { opacity: 0; transform: scale(1.06); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+.carousel-active {
+  animation: carouselFadeIn 1.4s ease-in-out forwards;
+}
